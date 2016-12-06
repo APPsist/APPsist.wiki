@@ -1,5 +1,3 @@
-# APPsist Development-Guide
-
 ## Einführung
 Dieser Guide soll Entwicklern den Einstieg in die Entwicklung von Diensten für die APPsist-Plattform erleichtern. Es führt Dokumentation aus verschiedenen Quellen zusammen und erklärt die grundlegenden Konzepte der Plattform.
 
