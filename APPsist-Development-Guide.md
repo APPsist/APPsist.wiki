@@ -148,10 +148,15 @@ Die MongoDB-Datenbank Dient zur Speicherung von System- und Laufzeitdaten.
 - [Learning Locker](https://learninglocker.net/)
 Im Learning Record Store werden Benutzerergnisse hinterlegt auf deren Basis eine Adaption stattfinden kann.
 
-## Laufzeit-Konfiguration erstellen
-Die verwendeten Dienste müssen im 
-Als nächstes muss man die Konfigurationsdatei für die eigene Laufzeitumgebung anpassen. Ein Beispiel für die Konfigurationsdatei (`config.json`) findet sich im Service Gateway (`gateway` Modul). Die Konfigurationsdatei enthält systemspezifische Pfade wie Datenbankkonfigurationen und die Verzeichnisse für die Inhalte, welche für das Zielsystem konfiguriert werden müssen.
+## Laufzeit-Konfiguration erstellen und Dienste deployen
+Als nächstes muss die Konfigurationsdatei für die eigene Laufzeitumgebung angepasst. Ein Beispiel für die Konfigurationsdatei (`config.json`) findet sich im Service Gateway (`gateway` Modul). Die Konfigurationsdatei enthält systemspezifische Pfade wie Datenbankkonfigurationen und die Verzeichnisse für die Inhalte, welche für das Zielsystem konfiguriert werden müssen.
 
+Sind die Module in einem lokalen Maven-Repository verfügbar, so werden sie beim ersten Systemstart automatisch bezogen. Andernfalls müssen sie manuell in ein Unterverzeichnis mit dem Namen `mods` kopiert werden, z.B.:
+
+```bash
+$ service-gateway/trunk> mvn package
+$ service-gateway/trunk> cp -r target/mods/de.appsist.service~gateway~2.4.1 /opt/appsist/mods/
+```
 
 ## Inhalte einspielen
 
